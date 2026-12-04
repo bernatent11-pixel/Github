@@ -1,0 +1,27 @@
+{
+  "source": "copy_8797798D-78BD-4949-99C9-C5BEAC861B05_1_1.mov (1080 x 1920, 30 fps, 29.5 s)",
+  "transcript": "Do you want 40% off the coffee alternative that's breaking the internet? Now's your time to get the Mate Latte. What the f*#%'s a Mate Latte? Clean energy. Focus. Calm and balanced state. Same caffeine as a cup of coffee, but without the jitters and crash. All in a delicious vanilla latte. Mmm. 40% off. Black Friday. Limited time only. Bundle and save. Free frother included.",
+  "note": "One caption per entry. Each line is [kind, [[word, start seconds], ...]]: caps = the lead-in words, small Gotham Black capitals; ital = the words that matter, large serif bold italic (written here in the case they should appear). Optional: size = offer (larger) or big (the 40%); ink = dark for a light background; x, y = centre of the caption in the 1080 x 1920 frame; max = widest a line may be; cut = remove it at exactly this time with no fade (used where the shot it belongs to ends). The sofa shot runs 6.50 to 7.967 s, so its caption starts on the first frame of that shot and is gone on the last.",
+  "paid_note": "A word can carry a third item, {\"paid\": text}: how it is written in the cut for paid ads (make.mjs --paid). A run of full-block characters is drawn as one solid bar.",
+  "bleeps_note": "The swear word in the sofa line (6.615 to 6.912 s) is replaced in the sound by a 1 kHz tone. from, to = seconds; level = the tone's peak, 1 being full scale (0.2 sits level with the voices either side).",
+  "bleeps": [{"from": 6.615, "to": 6.912, "level": 0.2}],
+  "captions": [
+    {"size": "big", "end": 2.16, "lines": [["caps", [["Do", 0.80], ["you", 1.12], ["want", 1.20]]], ["ital", [["40%", 1.44], ["off", 1.92]]]]},
+    {"end": 3.12, "lines": [["caps", [["the", 2.16], ["coffee", 2.24]]], ["ital", [["alternative", 2.64]]]]},
+    {"end": 4.48, "lines": [["caps", [["that's", 3.12], ["breaking", 3.28]]], ["ital", [["the", 3.60], ["internet?", 3.76]]]]},
+    {"x": 320, "max": 500, "end": 6.48, "lines": [["caps", [["Now's", 4.48], ["your", 4.80], ["time", 4.96]]], ["caps", [["to", 5.12], ["get", 5.20], ["the", 5.36]]], ["ital", [["Mate", 5.44], ["Latte", 5.92]]]]},
+    {"ink": "dark", "y": 800, "end": 7.93, "cut": 7.955, "lines": [["caps", [["What", 6.54], ["the", 6.58], ["f*#%'s", 6.64, {"paid": "████'s"}]]], ["ital", [["a", 6.96], ["Mate", 7.04], ["Latte?", 7.44]]]]},
+    {"end": 12.00, "lines": [["ital", [["Clean", 10.72], ["energy", 11.12]]]]},
+    {"end": 13.00, "lines": [["ital", [["Focus", 12.24]]]]},
+    {"end": 15.15, "lines": [["caps", [["Calm", 13.12], ["and", 13.60]]], ["ital", [["balanced", 13.76], ["state", 14.48]]]]},
+    {"end": 17.04, "lines": [["caps", [["Same", 15.28], ["caffeine", 15.60], ["as", 16.00], ["a", 16.16]]], ["ital", [["cup", 16.24], ["of", 16.40], ["coffee", 16.56]]]]},
+    {"end": 18.88, "lines": [["caps", [["but", 17.04], ["without", 17.20], ["the", 17.44]]], ["ital", [["jitters", 17.60], ["and", 18.16], ["crash", 18.32]]]]},
+    {"end": 21.30, "lines": [["caps", [["All", 18.88], ["in", 19.12], ["a", 19.28], ["delicious", 19.44]]], ["ital", [["vanilla", 20.08], ["latte", 20.72]]]]},
+    {"end": 22.20, "lines": [["ital", [["Mmm", 21.52]]]]},
+    {"size": "big", "end": 23.60, "lines": [["ital", [["40%", 22.32], ["off", 22.96]]]]},
+    {"size": "offer", "end": 24.56, "lines": [["ital", [["Black", 23.60], ["Friday", 23.92]]]]},
+    {"size": "offer", "end": 25.90, "lines": [["ital", [["Limited", 24.56], ["time", 24.96]]], ["caps", [["only", 25.20]]]]},
+    {"size": "offer", "end": 27.50, "lines": [["caps", [["Bundle", 26.08], ["and", 26.64]]], ["ital", [["save", 26.80]]]]},
+    {"size": "offer", "end": 29.47, "lines": [["ital", [["Free", 27.76], ["frother", 28.16]]], ["caps", [["included", 28.88]]]]}
+  ]
+}

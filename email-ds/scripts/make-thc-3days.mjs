@@ -3,7 +3,7 @@
 // Follow-up to hemp-ban (the first announcement). Job (Bernat, 2026-12-08): the THC drinks will most likely be
 // banned after December 11, so grab as many as you can.
 // v2 (Bernat, 2026-12-08): the picnic photo is the background of the first section, and the rest follows hemp-ban:
-// "Pick your can" with the 10mg and 5mg cards (5mg marked sold out: it is, in every flavour) plus a new variety
+// "Pick your can" with the 10mg card (v3: the 5mg card removed, sold out in every flavour) plus a new variety
 // pack card (Citrus Mango + Peach Ginger, Regular 10mg, 12 / 24 / 48), then the bundle builder. The v1 pack cards
 // and mocktail are gone.
 //   0  gold strip: Final days · The THC ban starts December 11
@@ -29,6 +29,7 @@ const K = 'https://cdn.klaviyomail.com/company/TwvSnK/images/';
 const hosted = fs.existsSync(`${OUT}/hosted.json`) ? JSON.parse(fs.readFileSync(`${OUT}/hosted.json`, 'utf8')) : {};
 const SHARED = {
   'logo-white.png': [`${K}49619f06-6898-4fee-a4f2-8e0b6387ea5b.png`, '../exports/klaviyo/pp1-e1/img/logo-white.png'],
+  'logo-green.png': [`${K}b6a03046-605a-4e87-b22f-a530be1633e3.png`, '../exports/klaviyo/welcome-e1/img/logo-green.png'],
   'mark-green.png': [`${K}0e781634-6907-42f6-b101-3c2c15371a99.png`, '../public/logo/mark-green.png'],
 };
 // hemp-ban's can cutouts and icons, already on Klaviyo
@@ -63,8 +64,6 @@ const HAS = (mg) => [['thc', `${mg}mg THC`], ['cbd', `${mg}mg CBD`], ['theanine'
 const CANS = [
   { img: 'can-10.png', w: 100, h: 261, name: 'Infused Regular', dose: '10mg', href: L.regular('can_regular_10mg'), alt: 'Milonga Infused Regular 10mg can',
     line: 'Our full-strength can, for when you know your tolerance. Swap it in for your usual drink.', feels: 'a hard seltzer', note: 'New to it? Start with half a can.', has: HAS(10) },
-  { img: 'can-5.png', w: 100, h: 261, name: 'Infused Light', dose: '5mg', href: L.light('can_light_5mg'), alt: 'Milonga Infused Light 5mg can', soldOut: true,
-    line: 'Easygoing and social, for a sunny afternoon, dinner with friends or your first can.', feels: 'a light beer', has: HAS(5) },
   { img: 'variety.png', w: 112, h: 223, name: 'Variety Pack', dose: 'Mix it up', href: L.pack('49967518843190', 'can_variety'), alt: 'Milonga Infused Citrus Mango and Peach Ginger cans',
     line: 'Can’t pick a flavor? Get both. Citrus Mango and Peach Ginger in one box, our Regular 10mg in packs of 12, 24 or 48.', feels: 'a hard seltzer', note: 'The 48-pack is our best price per can.', has: HAS(10) },
 ];
@@ -85,8 +84,8 @@ const STYLE = `<style>
     .h-hero { font-size:34px !important; line-height:38px !important; }
     .h-sec { font-size:32px !important; line-height:36px !important; }
     .lead { font-size:15px !important; line-height:23px !important; }
-    .hero { height:1180px !important; background-size:cover !important; background-position:center center !important; }
-    .hero-gap { height:666px !important; line-height:666px !important; }
+    .hero { height:1200px !important; background-size:cover !important; background-position:center center !important; }
+    .hero-gap { height:709px !important; line-height:709px !important; }
     .can-td { width:92px !important; padding:18px 0 0 14px !important; }
     .can-img { width:76px !important; height:auto !important; }
     .can-text { padding:18px 14px 0 12px !important; }
@@ -158,17 +157,18 @@ function body(img) {
 <!-- ── 0 · STRIP ── -->
 ${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};text-decoration:none;">Final days &middot; <span style="white-space:nowrap;">The THC ban starts Dec 11 &rarr;</span></a>`)}
 
-<!-- ── 1 · 3 DAYS UNTIL THE THC BAN, on the picnic photo (solid forest bands above and below fade into it) ── -->
-<tr><td class="hero" align="center" valign="top" height="1260" background="${img('hero-bg.jpg')}" bgcolor="${FOREST}" style="height:1260px;background-color:${FOREST};background-image:url('${img('hero-bg.jpg')}');background-size:cover;background-position:center top;background-repeat:no-repeat;padding:0;">
-<!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:1260px;"><v:fill type="frame" src="${img('hero-bg.jpg')}" color="${FOREST}" /><v:textbox inset="0,0,0,0"><![endif]-->
+<!-- ── 1 · 3 DAYS UNTIL THE THC BAN: the whole section is the picnic photo (its real sky extended upward for the
+     headline, which takes forest ink from the light sky; the bottom fades into forest under the text and button) ── -->
+<tr><td class="hero" align="center" valign="top" height="1341" background="${img('hero-bg.jpg')}" bgcolor="#C9D3CF" style="height:1341px;background-color:#C9D3CF;background-image:url('${img('hero-bg.jpg')}');background-size:cover;background-position:center top;background-repeat:no-repeat;padding:0;">
+<!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:1341px;"><v:fill type="frame" src="${img('hero-bg.jpg')}" color="#C9D3CF" /><v:textbox inset="0,0,0,0"><![endif]-->
 <div class="pad" style="padding:30px 30px 0;font-family:${FONT};text-align:center;">
-<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
-<div style="padding-top:24px;">${eyebrow('Final call', GOLD)}</div>
-<div class="big" style="padding-top:4px;font-family:${SERIF};font-size:104px;line-height:104px;font-weight:700;font-style:italic;color:${GOLD};">3 days</div>
-<div class="h-hero" style="font-family:${SERIF};font-size:40px;line-height:44px;font-weight:400;color:#FFFFFF;">until the <span style="font-weight:700;font-style:italic;white-space:nowrap;">THC ban.</span></div>
+<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-green.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
+<div style="padding-top:24px;">${eyebrow('Final call')}</div>
+<div class="big" style="padding-top:4px;font-family:${SERIF};font-size:104px;line-height:104px;font-weight:700;font-style:italic;color:${FOREST};">3 days</div>
+<div class="h-hero" style="font-family:${SERIF};font-size:40px;line-height:44px;font-weight:400;color:${FOREST};">until the <span style="font-weight:700;font-style:italic;white-space:nowrap;">THC ban.</span></div>
 </div>
 <!-- the photo shows through here -->
-<div class="hero-gap" style="height:742px;line-height:742px;font-size:0;">&nbsp;</div>
+<div class="hero-gap" style="height:823px;line-height:823px;font-size:0;">&nbsp;</div>
 <div class="pad" style="padding:0 30px 30px;font-family:${FONT};text-align:center;">
 <div style="max-width:470px;margin:0 auto;"><div class="lead" style="font-size:16px;line-height:24px;font-weight:500;color:#E7EFE6;text-shadow:0 1px 8px rgba(0,0,0,.55);">${ent('On December 11, the federal ban on hemp‑derived THC drinks is set to take effect. After that, our Infused cans will most likely be gone for good. If they’re your go-to, grab as many as you can while')} ${nw('they’re still here.')}</div></div>
 <div style="padding-top:24px;">${button(L.shop('hero_button'), 'Stock up now', 290, GOLD, FOREST, '#A8822F')}</div>

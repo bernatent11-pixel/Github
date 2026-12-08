@@ -43,19 +43,27 @@ for (const [n, order, step] of [[12, [cm, pg], 120], [24, [pg, cm, pg], 108], [4
 //                 (the headline sits on it) and one below (the text and button), each fading into the photo.
 //                 1200x2520 (600x1260).
 //   variety.png   two REAL 10mg cans for the variety pack card, Peach Ginger behind and Citrus Mango in front, 2x
+// v3 (Bernat, 2026-12-08): the whole first section is the picture. An AI outpaint redrew the cans (invented label text),
+// so instead the REAL photo's sky is extended upward from its own top rows (averaged, blurred wide so the trees at
+// the edges soften into a vignette, a touch bluer higher up), which gives the headline open sky above the two
+// friends. Only the bottom fades, into forest, under the text and the button.
 {
-  const FOREST = [0x00, 0x4D, 0x27], W = 1200, T = 600, P = 1620, B = 300, H = T + P + B;
-  const photo = await sharp('exports/klaviyo/thc-3days/src-picnic.webp').extract({ left: 0, top: 200, width: 1333, height: 1800 }).resize({ width: W, height: P }).removeAlpha().raw().toBuffer();
-  const out = Buffer.alloc(W * H * 3);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const o = (y * W + x) * 3;
-    if (y < T || y >= T + P) { out[o] = FOREST[0]; out[o + 1] = FOREST[1]; out[o + 2] = FOREST[2]; continue; }
-    const py = y - T, i = (py * W + x) * 3;
-    const tt = py / P; // fade the photo's first 22% and last 26% into the forest bands
-    const k = tt < 0.22 ? Math.pow(1 - tt / 0.22, 1.2) : tt > 0.74 ? Math.pow((tt - 0.74) / 0.26, 1.2) : 0;
-    for (let c = 0; c < 3; c++) out[o + c] = Math.round(photo[i + c] * (1 - k) + FOREST[c] * k);
-  }
-  await sharp(out, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 82, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(`${OUT}/hero-bg.jpg`);
+  const W0 = 1333, H0 = 2000, E = 560, B = 420; // sky added above; forest below the photo for the text and button
+  const { data } = await sharp('exports/klaviyo/thc-3days/src-picnic.webp').removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const band = Buffer.alloc(W0 * 3);
+  for (let x = 0; x < W0; x++) for (let c = 0; c < 3; c++) { let s = 0; for (let y = 0; y < 24; y++) s += data[(y * W0 + x) * 3 + c]; band[x * 3 + c] = Math.round(s / 24); }
+  const bandBlur = await sharp(band, { raw: { width: W0, height: 1, channels: 3 } }).resize(W0, 8).blur(60).resize(W0, 1).raw().toBuffer();
+  const tall = Buffer.alloc(W0 * (H0 + E + B) * 3);
+  for (let y = 0; y < E; y++) { const t = 1 - y / E; for (let x = 0; x < W0; x++) for (let c = 0; c < 3; c++) tall[(y * W0 + x) * 3 + c] = Math.round(bandBlur[x * 3 + c] + (c === 2 ? 8 : 3) * t); }
+  data.copy(tall, W0 * E * 3);
+  for (let y = 0; y < 140; y++) { const k = 1 - y / 140, kk = k * k * (3 - 2 * k); for (let x = 0; x < W0; x++) for (let c = 0; c < 3; c++) { const i = ((E + y) * W0 + x) * 3 + c; tall[i] = Math.round(tall[i] * (1 - kk) + bandBlur[x * 3 + c] * kk); } }
+  const FOREST = [0x00, 0x4D, 0x27];
+  // below the cans (85% down the photo) the photo fades into forest, then a forest band carries the text and button
+  const F0 = E + Math.round(H0 * 0.85), F1 = E + H0;
+  for (let y = F0; y < E + H0 + B; y++) { const k = y >= F1 ? 1 : Math.pow((y - F0) / (F1 - F0), 1.1); for (let x = 0; x < W0; x++) for (let c = 0; c < 3; c++) { const i = (y * W0 + x) * 3 + c; tall[i] = Math.round((y >= F1 ? 0 : tall[i]) * (1 - k) + FOREST[c] * k); } }
+  const W = 1200, H = Math.round((H0 + E + B) * W / W0 / 2) * 2;
+  const img = await sharp(tall, { raw: { width: W0, height: H0 + E + B, channels: 3 } }).resize(W, H, { fit: 'fill' }).raw().toBuffer();
+  await sharp(img, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 82, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(`${OUT}/hero-bg.jpg`);
   console.log(`hero-bg.jpg ${W}x${H} (600x${H / 2})`);
 }
 {

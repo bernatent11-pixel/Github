@@ -2,6 +2,10 @@
 //
 // Follow-up to hemp-ban (the first announcement). Job (Bernat, 2026-12-08): the THC drinks will most likely be
 // banned after December 11, so grab as many as you can.
+// v2 (Bernat, 2026-12-08): the picnic photo is the background of the first section, and the rest follows hemp-ban:
+// "Pick your can" with the 10mg and 5mg cards (5mg marked sold out: it is, in every flavour) plus a new variety
+// pack card (Citrus Mango + Peach Ginger, Regular 10mg, 12 / 24 / 48), then the bundle builder. The v1 pack cards
+// and mocktail are gone.
 //   0  gold strip: Final days · The THC ban starts December 11
 //   1  forest: the big "3 days until the THC ban." beside the Citrus Mango mocktail, the why, "Stock up now"
 //   2  cream: the packs (Regular 10mg variety packs, the only Infused still in stock), 12 / 24 / 48 cans growing in
@@ -27,11 +31,16 @@ const SHARED = {
   'logo-white.png': [`${K}49619f06-6898-4fee-a4f2-8e0b6387ea5b.png`, '../exports/klaviyo/pp1-e1/img/logo-white.png'],
   'mark-green.png': [`${K}0e781634-6907-42f6-b101-3c2c15371a99.png`, '../public/logo/mark-green.png'],
 };
+// hemp-ban's can cutouts and icons, already on Klaviyo
+{
+  const hb = JSON.parse(fs.readFileSync('exports/klaviyo/hemp-ban/hosted.json', 'utf8'));
+  for (const f of ['can-10.png', 'can-5.png', 'ico-thc.png', 'ico-cbd.png', 'ico-theanine.png', 'ico-caffeine.png', 'ico-organic.png']) SHARED[f] = [hb[f], `../exports/klaviyo/hemp-ban/img/${f}`];
+}
 
 export const SUBJECT = '3 days left to stock up ⏳';
 export const PREHEADER = 'The THC ban starts December 11. After that, our Infused cans will most likely be gone.';
 
-const FOREST = '#004D27', DEEP = '#00351B', GOLD = '#E3BC62', BEIGE = '#F0EFDF', CREAM = '#F7F4EA', PAPER = '#FBF8EF', INK = '#12331F', SOFT = '#3B5344';
+const LEAF = '#057441', FOREST = '#004D27', DEEP = '#00351B', GOLD = '#E3BC62', BEIGE = '#F0EFDF', CREAM = '#F7F4EA', PAPER = '#FBF8EF', INK = '#12331F', SOFT = '#3B5344';
 const FONT = "'Montserrat','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "'Times New Roman',Times,Georgia,serif";
 const SHINE = 'background-color:#D2A346;background-image:linear-gradient(135deg,#F8E79A 0%,#E6BE5A 28%,#C48F2C 55%,#EFD27C 80%,#D5A84A 100%);';
@@ -41,6 +50,8 @@ const L = {
   home: `${SITE}/?${utm('logo')}`,
   shop: (slot) => `${SITE}/collections/cannabis-infused-yerba-mate?${utm(slot)}`,
   pack: (v, slot) => `${SITE}/products/variety?variant=${v}&${utm(slot)}`,
+  regular: (slot) => `${SITE}/products/cannabis-regular-10mg?variant=52759098229046&${utm(slot)}`,
+  light: (slot) => `${SITE}/products/acai-mint-thc-cbd-5mg?${utm(slot)}`,
   bundle: (slot) => `${SITE}/pages/bundle-builder?${utm(slot)}`,
 };
 
@@ -48,10 +59,14 @@ const ent = (s) => s.replace(/’/g, '&rsquo;').replace(/‘/g, '&lsquo;').repla
 const amp = (s) => s.replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;');
 const nw = (s) => `<span style="white-space:nowrap;">${s}</span>`;
 
-const PACKS = [
-  { n: 12, v: '49967518810422', tag: 'Weekends sorted', price: '$78', per: '$6.50 a can' },
-  { n: 24, v: '49967518843190', tag: 'A month of nights', price: '$149', per: '$6.21 a can' },
-  { n: 48, v: '53054902829366', tag: 'Best price per can', price: '$285', per: '$5.94 a can', best: true },
+const HAS = (mg) => [['thc', `${mg}mg THC`], ['cbd', `${mg}mg CBD`], ['theanine', 'L-theanine'], ['caffeine', 'Natural caffeine'], ['organic', 'Organic']];
+const CANS = [
+  { img: 'can-10.png', w: 100, h: 261, name: 'Infused Regular', dose: '10mg', href: L.regular('can_regular_10mg'), alt: 'Milonga Infused Regular 10mg can',
+    line: 'Our full-strength can, for when you know your tolerance. Swap it in for your usual drink.', feels: 'a hard seltzer', note: 'New to it? Start with half a can.', has: HAS(10) },
+  { img: 'can-5.png', w: 100, h: 261, name: 'Infused Light', dose: '5mg', href: L.light('can_light_5mg'), alt: 'Milonga Infused Light 5mg can', soldOut: true,
+    line: 'Easygoing and social, for a sunny afternoon, dinner with friends or your first can.', feels: 'a light beer', has: HAS(5) },
+  { img: 'variety.png', w: 112, h: 223, name: 'Variety Pack', dose: 'Mix it up', href: L.pack('49967518843190', 'can_variety'), alt: 'Milonga Infused Citrus Mango and Peach Ginger cans',
+    line: 'Can’t pick a flavor? Get both. Citrus Mango and Peach Ginger in one box, our Regular 10mg in packs of 12, 24 or 48.', feels: 'a hard seltzer', note: 'The 48-pack is our best price per can.', has: HAS(10) },
 ];
 const TIERS = [['$45+', 'Free shipping'], ['$120+', '$15 off'], ['$200+', '$30 off'], ['$500+', '$100 off']];
 
@@ -66,14 +81,20 @@ const STYLE = `<style>
     .pad { padding-left:22px !important; padding-right:22px !important; }
     .pad-cards { padding-left:14px !important; padding-right:14px !important; }
     .hero-logo { width:68px !important; height:72px !important; }
-    .big { font-size:96px !important; line-height:92px !important; }
-    .h-hero { font-size:38px !important; line-height:41px !important; }
+    .big { font-size:88px !important; line-height:88px !important; }
+    .h-hero { font-size:34px !important; line-height:38px !important; }
     .h-sec { font-size:32px !important; line-height:36px !important; }
     .lead { font-size:15px !important; line-height:23px !important; }
-    .h-col, .p-col { max-width:100% !important; }
-    .h-in { padding:0 0 22px !important; text-align:center !important; }
-    .h-in div { text-align:center !important; }
-    .p-img { width:240px !important; }
+    .hero { height:1180px !important; background-size:cover !important; background-position:center center !important; }
+    .hero-gap { height:666px !important; line-height:666px !important; }
+    .can-td { width:92px !important; padding:18px 0 0 14px !important; }
+    .can-img { width:76px !important; height:auto !important; }
+    .can-text { padding:18px 14px 0 12px !important; }
+    .can-dose { font-size:40px !important; line-height:42px !important; }
+    .can-line { font-size:13px !important; line-height:19px !important; }
+    .has { padding:16px 8px 18px !important; }
+    .has-t { font-size:9.5px !important; line-height:12px !important; }
+    .has-i { width:30px !important; height:30px !important; }
     .tier-col { width:50% !important; max-width:50% !important; }
     .tier-in { padding:0 5px 10px !important; }
     .btn { padding:17px 28px !important; font-size:14px !important; letter-spacing:1.6px !important; }
@@ -96,17 +117,28 @@ const row = (bg, cls, style, inner) => `<tr><td class="${cls}" align="center" bg
 ${inner}
 </td></tr>`;
 
-// one pack card (hybrid columns: three across on desktop, stacked on phones and narrow inboxes)
-const pack = (p, img) => `<div class="p-col" style="display:inline-block;vertical-align:top;width:100%;max-width:180px;">
-<div style="padding:0 6px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF;border:${p.best ? `2px solid ${FOREST}` : '1px solid #D9D6BE'};border-radius:20px;padding:16px 10px 18px;font-family:${FONT};box-shadow:0 10px 24px rgba(0,60,30,${p.best ? '.16' : '.08'});">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;border-collapse:separate;"><tr><td bgcolor="${p.best ? '#D2A346' : BEIGE}" style="${p.best ? SHINE + 'color:#FFFFFF;text-shadow:0 1px 1px rgba(90,55,10,.5);' : `background-color:${BEIGE};color:${SOFT};`}border-radius:999px;padding:4px 10px;font-family:${FONT};font-size:10px;line-height:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;">${ent(p.tag)}</td></tr></table>
-<a href="${amp(L.pack(p.v, `pack_${p.n}_art`))}" target="_blank"><img class="p-img" src="${img(`pack-${p.n}.png`)}" width="160" height="133" alt="${p.n} cans of Milonga Infused Regular 10mg" style="display:block;margin:8px auto 4px;width:160px;max-width:100%;height:auto;border:0;"></a>
-<div style="font-family:${SERIF};font-size:34px;line-height:36px;font-weight:700;font-style:italic;color:${FOREST};">${p.n} cans</div>
-<div style="padding-top:4px;font-size:15px;line-height:20px;font-weight:700;color:${FOREST};">${p.price} <span style="font-size:12px;font-weight:500;color:${SOFT};">&middot; ${p.per}</span></div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:12px auto 0;border-collapse:separate;"><tr><td bgcolor="${FOREST}" style="background-color:${FOREST};border-radius:999px;font-family:${FONT};font-size:12px;line-height:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;"><a href="${amp(L.pack(p.v, `pack_${p.n}`))}" target="_blank" style="display:inline-block;padding:11px 16px;color:${BEIGE};text-decoration:none;">Grab ${p.n} cans</a></td></tr></table>
+// one can card (as in hemp-ban): the can, its name and strength, what it's for, what it feels like next to a drink and
+// a button (or "Sold out"); below, what's in it (gold line icons)
+const has = ([k, t], img) => `<td class="has-c" width="20%" align="center" valign="top" style="width:20%;padding:0 2px;font-family:${FONT};">
+<img class="has-i" src="${img(`ico-${k}.png`)}" width="36" height="36" alt="" role="presentation" style="display:block;margin:0 auto;width:36px;height:36px;border:0;">
+<div class="has-t" style="padding-top:7px;font-size:10.5px;line-height:13px;font-weight:700;color:${BEIGE};">${t}</div></td>`;
+const canCard = (c, img) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 18px;"><tr><td style="background-color:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:22px;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="can-td" width="116" align="center" valign="top" style="width:116px;padding:24px 0 0 16px;">${c.soldOut ? '' : `<a href="${amp(c.href)}" target="_blank">`}<img class="can-img" src="${img(c.img)}" width="${c.w}" height="${c.h}" alt="${ent(c.alt)}" style="display:block;margin:0 auto;width:${c.w}px;height:${c.h}px;border:0;${c.soldOut ? 'opacity:.55;' : ''}">${c.soldOut ? '' : '</a>'}</td>
+<td class="can-text" valign="top" align="left" style="padding:26px 16px 0 14px;font-family:${FONT};text-align:left;">
+<div style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:${GOLD};">${c.name}</div>
+<div class="can-dose" style="padding-top:4px;font-family:${SERIF};font-size:52px;line-height:54px;font-weight:700;font-style:italic;color:#FFFFFF;">${c.dose}</div>
+<div class="can-line" style="padding-top:8px;font-size:14px;line-height:21px;font-weight:500;color:#DCE8DD;">${ent(c.line)}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;border-collapse:separate;"><tr><td style="border:1px solid ${GOLD};border-radius:999px;padding:6px 12px;font-family:${FONT};font-size:12px;line-height:15px;font-weight:700;color:${GOLD};">Feels like ${c.feels}</td></tr></table>
+${c.note ? `<div style="padding-top:8px;font-size:12px;line-height:17px;font-weight:500;font-style:italic;color:#BFD3C3;">${ent(c.note)}</div>` : ''}
+${c.soldOut
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;border-collapse:separate;"><tr><td style="border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:11px 18px;font-family:${FONT};font-size:13px;line-height:15px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;color:#DCE8DD;">Sold out</td></tr></table>`
+    : `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;border-collapse:separate;"><tr><td bgcolor="${GOLD}" style="background-color:${GOLD};border-radius:999px;font-family:${FONT};font-size:13px;line-height:15px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;"><a href="${amp(c.href)}" target="_blank" style="display:inline-block;padding:12px 18px;color:${FOREST};text-decoration:none;">Shop now &rarr;</a></td></tr></table>`}
 </td></tr></table>
-</div></div>`;
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="has" style="padding:20px 8px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid rgba(255,255,255,.18);"><tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>
+${c.has.map((x) => has(x, img)).join('\n')}
+</tr></table></td></tr></table></td></tr></table>
+</td></tr></table>`;
 
 // one bundle tier: 4 across on desktop, 2 x 2 on phones
 const tier = ([spend, reward]) => `<div class="tier-col" style="display:inline-block;vertical-align:top;width:100%;max-width:130px;">
@@ -126,36 +158,31 @@ function body(img) {
 <!-- ── 0 · STRIP ── -->
 ${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};text-decoration:none;">Final days &middot; <span style="white-space:nowrap;">The THC ban starts Dec 11 &rarr;</span></a>`)}
 
-<!-- ── 1 · 3 DAYS UNTIL THE THC BAN (the big number beside the mocktail; stacked and centred on phones) ── -->
-${row(FOREST, 'pad bg-forest', 'padding:34px 30px 0;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
-<div style="padding-top:28px;font-size:0;line-height:0;text-align:center;">
-<!--[if mso]><table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="300" valign="middle"><![endif]-->
-<div class="h-col" style="display:inline-block;vertical-align:middle;width:100%;max-width:300px;text-align:left;font-family:${FONT};">
-<div class="h-in" style="padding:0 18px 0 0;text-align:left;">
-<div style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${GOLD};text-align:left;">Final call</div>
-<div class="big" style="padding-top:6px;font-family:${SERIF};font-size:120px;line-height:112px;font-weight:700;font-style:italic;color:${GOLD};text-align:left;">3 days</div>
-<div class="h-hero" style="padding-top:8px;font-family:${SERIF};font-size:42px;line-height:45px;font-weight:400;color:#FFFFFF;text-align:left;">until the</div>
-<div class="h-hero" style="font-family:${SERIF};font-size:42px;line-height:45px;font-weight:700;font-style:italic;color:#FFFFFF;text-align:left;">THC ban.</div>
-</div></div>
-<!--[if mso]></td><td width="240" valign="middle"><![endif]-->
-<div class="h-col" style="display:inline-block;vertical-align:middle;width:100%;max-width:240px;"><img src="${img('hero.jpg')}" width="230" height="322" alt="A Milonga Infused Citrus Mango can beside a citrus mocktail" style="display:block;margin:0 auto;width:230px;max-width:100%;height:auto;border:0;border-radius:20px;"></div>
-<!--[if mso]></td></tr></table><![endif]-->
+<!-- ── 1 · 3 DAYS UNTIL THE THC BAN, on the picnic photo (solid forest bands above and below fade into it) ── -->
+<tr><td class="hero" align="center" valign="top" height="1260" background="${img('hero-bg.jpg')}" bgcolor="${FOREST}" style="height:1260px;background-color:${FOREST};background-image:url('${img('hero-bg.jpg')}');background-size:cover;background-position:center top;background-repeat:no-repeat;padding:0;">
+<!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:1260px;"><v:fill type="frame" src="${img('hero-bg.jpg')}" color="${FOREST}" /><v:textbox inset="0,0,0,0"><![endif]-->
+<div class="pad" style="padding:30px 30px 0;font-family:${FONT};text-align:center;">
+<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
+<div style="padding-top:24px;">${eyebrow('Final call', GOLD)}</div>
+<div class="big" style="padding-top:4px;font-family:${SERIF};font-size:104px;line-height:104px;font-weight:700;font-style:italic;color:${GOLD};">3 days</div>
+<div class="h-hero" style="font-family:${SERIF};font-size:40px;line-height:44px;font-weight:400;color:#FFFFFF;">until the <span style="font-weight:700;font-style:italic;white-space:nowrap;">THC ban.</span></div>
 </div>
-<div style="max-width:470px;margin:0 auto;"><div class="lead" style="padding-top:30px;font-size:16px;line-height:24px;font-weight:500;color:#E7EFE6;">${ent('On December 11, the federal ban on hemp‑derived THC drinks is set to take effect. After that, our Infused cans will most likely be gone for good. If they’re your go-to, grab as many as you can while')} ${nw('they’re still here.')}</div></div>
-<div style="padding:28px 0 52px;">${button(L.shop('hero_button'), 'Stock up now', 290, GOLD, FOREST, '#A8822F')}</div>`)}
-
-<!-- ── 2 · PICK YOUR PACK ── -->
-${row(CREAM, 'pad bg-cream', 'padding:54px 40px 0;', `${eyebrow('Stock up')}
-${title(['The bigger the pack,', 'the longer it lasts.'], 'h-sec', 40)}
-<div style="max-width:440px;margin:0 auto;"><div class="lead" style="padding-top:14px;font-size:15px;line-height:23px;font-weight:500;color:${INK};">${ent('Regular 10mg variety packs: Citrus Mango and Peach Ginger. Açaí Mint and our Light 5mg are already')} ${nw('sold out.')}</div></div>`)}
-<tr><td class="pad-cards bg-cream" align="center" bgcolor="${CREAM}" style="background-color:${CREAM};padding:28px 24px 0;">
-<div style="font-size:0;line-height:0;text-align:center;">
-<!--[if mso]><table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="180" valign="top"><![endif]-->
-${PACKS.map((p) => pack(p, img)).join('\n<!--[if mso]></td><td width="180" valign="top"><![endif]-->\n')}
-<!--[if mso]></td></tr></table><![endif]-->
+<!-- the photo shows through here -->
+<div class="hero-gap" style="height:742px;line-height:742px;font-size:0;">&nbsp;</div>
+<div class="pad" style="padding:0 30px 30px;font-family:${FONT};text-align:center;">
+<div style="max-width:470px;margin:0 auto;"><div class="lead" style="font-size:16px;line-height:24px;font-weight:500;color:#E7EFE6;text-shadow:0 1px 8px rgba(0,0,0,.55);">${ent('On December 11, the federal ban on hemp‑derived THC drinks is set to take effect. After that, our Infused cans will most likely be gone for good. If they’re your go-to, grab as many as you can while')} ${nw('they’re still here.')}</div></div>
+<div style="padding-top:24px;">${button(L.shop('hero_button'), 'Stock up now', 290, GOLD, FOREST, '#A8822F')}</div>
 </div>
+<!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
 </td></tr>
-${row(CREAM, 'pad bg-cream', 'padding:12px 16px 54px;', button(L.shop('packs_button'), 'Shop all Infused', 300))}
+
+<!-- ── 2 · PICK YOUR CAN (forest gradient; flat forest in Outlook) ── -->
+${row(FOREST, 'pad bg-forest', 'padding:54px 40px 0;', `${eyebrow('Pick your can', GOLD)}
+${title(['Swap the drink,', 'keep the good times.'], 'h-sec', 40, '#FFFFFF')}`)}
+<tr><td class="pad-cards bg-forest" bgcolor="#035F35" style="background-color:#035F35;background-image:linear-gradient(180deg,${FOREST} 0%,#035F35 30%,${LEAF} 100%);padding:30px 20px 24px;">
+${CANS.map((c) => canCard(c, img)).join('\n')}
+</td></tr>
+${row(LEAF, 'pad bg-forest', 'padding:4px 16px 52px;', button(L.shop('cans_button'), 'Shop all Infused', 300, GOLD, FOREST, '#A8822F'))}
 
 <!-- ── 3 · STACK YOUR SAVINGS (the bundle builder) ── -->
 ${row(GOLD, 'pad bg-gold', 'padding:52px 40px 0;', `${eyebrow('Bundle & save')}

@@ -3,7 +3,7 @@
 // Job (Bernat, 2026-12-10): today is the last day to buy the THC drinks. A farewell email with a highly aesthetic 3D
 // image of the cans, the title "Farewell to our THC drinks", 40% off today only, urgency to buy as much as possible
 // today, and the 24 and 48 packs up front.
-//   0  gold strip: Last day · 40% off ends tonight
+//   0  gold strip: Last day to get our THC drinks (v4, Bernat)
 //   1  the farewell: logo, eyebrow, "Farewell to our / THC drinks." and a short thank-you to everyone who has been
 //      with us, hoping they stay for what we launch next (v2, Bernat), on deep green, melting into the 3D hero (the
 //      real 10mg cans on travertine pedestals at golden hour, see make-thc-farewell-assets.mjs)
@@ -137,7 +137,7 @@ function body(img) {
 <table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;table-layout:fixed;">
 
 <!-- ── 0 · STRIP ── -->
-${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};text-decoration:none;">Last day &middot; <span style="white-space:nowrap;">40% off ends tonight &rarr;</span></a>`)}
+${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};text-decoration:none;">Last day to get <span style="white-space:nowrap;">our THC drinks &rarr;</span></a>`)}
 
 <!-- ── 1 · FAREWELL: the headline on deep green, melting into the 3D hero (the real cans on golden-hour pedestals) ── -->
 ${row(TOP, 'pad bg-top', 'padding:34px 30px 0;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>

@@ -140,11 +140,11 @@ function body(img) {
 ${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};text-decoration:none;">Last day &middot; <span style="white-space:nowrap;">40% off ends tonight &rarr;</span></a>`)}
 
 <!-- ── 1 · FAREWELL: the headline on deep green, melting into the 3D hero (the real cans on golden-hour pedestals) ── -->
-${row(TOP, 'pad bg-top', 'padding:34px 30px 6px;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
+${row(TOP, 'pad bg-top', 'padding:34px 30px 0;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
 <div style="padding-top:26px;">${eyebrow('Last day to buy', GOLD)}</div>
 ${title(['Farewell to our', 'THC drinks.'], 'h-hero', 54, '#FFFFFF', 10)}
 <div style="max-width:440px;margin:0 auto;"><div class="lead" style="padding-top:18px;font-size:16px;line-height:25px;font-weight:500;color:#DCE8DD;">${ent('To everyone who has cracked one open with us over the years: thank you. You turned a little can into something we’re truly proud of. This isn’t goodbye to Milonga. We have new things on the way, and we hope you’ll stay with us for')} ${nw('what’s next.')}</div></div>`)}
-<tr><td class="bg-top" align="center" bgcolor="${TOP}" style="background-color:${TOP};padding:0;line-height:0;font-size:0;"><a href="${amp(L.shop('hero_image'))}" target="_blank" style="display:block;"><img src="${img('hero.jpg')}" width="600" height="750" alt="Milonga Infused Citrus Mango and Peach Ginger cans on stone pedestals at golden hour" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
+<tr><td class="bg-top" align="center" bgcolor="${TOP}" style="background-color:${TOP};padding:0;line-height:0;font-size:0;"><a href="${amp(L.shop('hero_image'))}" target="_blank" style="display:block;"><img src="${img('hero.jpg')}" width="600" height="616" alt="Milonga Infused Citrus Mango and Peach Ginger cans on stone pedestals at golden hour" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
 
 <!-- ── 2 · 40% OFF, TODAY ONLY ── -->
 ${row(FOREST, 'pad bg-forest', 'padding:50px 40px 54px;', `${eyebrow('Today only', GOLD)}

@@ -4,18 +4,21 @@
 // image of the cans, the title "Farewell to our THC drinks", 40% off today only, urgency to buy as much as possible
 // today, and the 24 and 48 packs up front.
 //   0  gold strip: Last day · 40% off ends tonight
-//   1  the farewell: logo, eyebrow, "Farewell to our / THC drinks." on deep green, melting into the 3D hero (the
+//   1  the farewell: logo, eyebrow, "Farewell to our / THC drinks." and a short thank-you to everyone who has been
+//      with us, hoping they stay for what we launch next (v2, Bernat), on deep green, melting into the 3D hero (the
 //      real 10mg cans on travertine pedestals at golden hour, see make-thc-farewell-assets.mjs)
 //   2  forest: the big "40% off", why today is the day, "Shop 40% off"
 //   3  cream: the 24 and 48 variety packs, was / now / per can, a button each; the single-flavor note; "Shop all Infused"
-//   4  gold: thank you, the mate cans stay; "Order tonight"
+//   4  forest: bundle & save (v2, Bernat): the bundle builder tiers, buy as much as you can; "Build my bundle"
+//   5  gold: thank you, the mate cans stay; "Order tonight"
 //   footer on cream, 21+ line
 // Every section ends in a sales button (design memory, 2026-11-24).
 // Wording: THC named (Bernat's exception for the ban emails); never cannabis or weed. "Set to take effect" and
 // "most likely": nothing is certain until it does.
 // Facts (milonga.life, 2026-12-10): Regular 10mg variety packs (Citrus Mango + Peach Ginger) 24 $149, 48 $285; the
 // single-flavor Regular 10mg 24 and 48 packs are in stock too. 40% off is Bernat's offer for today: $149 -> $89.40
-// ($3.73 a can), $285 -> $171.00 ($3.56 a can). THE 40% DISCOUNT MUST EXIST IN SHOPIFY BEFORE THIS IS SENT.
+// ($3.73 a can), $285 -> $171.00 ($3.56 a can). Bundle builder: $45+ free shipping, $120+ $15 off, $200+ $30 off,
+// $500+ $100 off; whether it combines with today's 40% is Bernat's call, so the copy never says it stacks. THE 40% DISCOUNT MUST EXIST IN SHOPIFY BEFORE THIS IS SENT.
 //
 // Writes exports/klaviyo/thc-farewell/thc-farewell.html (ONE complete HTML email, Klaviyo code template) and
 // refine/thc-farewell.html. Usage: node scripts/make-thc-farewell-assets.mjs && node scripts/make-thc-farewell.mjs
@@ -47,6 +50,7 @@ const L = {
   home: `${SITE}/?${utm('logo')}`,
   shop: (slot) => `${SITE}/collections/cannabis-infused-yerba-mate?${utm(slot)}`,
   pack: (v, slot) => `${SITE}/products/variety?variant=${v}&${utm(slot)}`,
+  bundle: (slot) => `${SITE}/pages/bundle-builder?${utm(slot)}`,
   regular: (v, slot) => `${SITE}/products/cannabis-regular-10mg?variant=${v}&${utm(slot)}`,
 };
 
@@ -58,6 +62,8 @@ const PACKS = [
   { img: 'pack-24.png', cans: '24 cans', was: '$149', now: '$89.40', per: '$3.73 a can', href: L.pack('49967518843190', 'pack_24'), label: 'Grab 24 cans', alt: 'A 24-pack of Milonga Infused Citrus Mango and Peach Ginger cans' },
   { img: 'pack-48.png', cans: '48 cans', was: '$285', now: '$171', per: '$3.56 a can', href: L.pack('53054902829366', 'pack_48'), label: 'Grab 48 cans', alt: 'A 48-pack of Milonga Infused Citrus Mango and Peach Ginger cans', badge: 'Best value' },
 ];
+
+const TIERS = [['$45+', 'Free shipping'], ['$120+', '$15 off'], ['$200+', '$30 off'], ['$500+', '$100 off']];
 
 const STYLE = `<style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
@@ -76,6 +82,8 @@ const STYLE = `<style>
     .lead { font-size:15px !important; line-height:23px !important; }
     .pack-col { max-width:100% !important; }
     .pack-in { padding:0 0 16px !important; }
+    .tier-col { width:50% !important; max-width:50% !important; }
+    .tier-in { padding:0 5px 10px !important; }
     .btn { padding:17px 28px !important; font-size:14px !important; letter-spacing:1.6px !important; }
   }
   @media (prefers-color-scheme: dark) {
@@ -113,6 +121,15 @@ ${p.badge
 </td></tr></table>
 </div></div>`;
 
+// one bundle tier: 4 across on desktop, 2 x 2 on phones
+const tier = ([spend, reward]) => `<div class="tier-col" style="display:inline-block;vertical-align:top;width:100%;max-width:130px;">
+<div class="tier-in" style="padding:0 6px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td align="center" bgcolor="${PAPER}" style="background-color:${PAPER};border-radius:16px;padding:14px 6px;font-family:${FONT};box-shadow:0 6px 14px rgba(0,0,0,.18);">
+<div style="font-size:12px;line-height:16px;font-weight:500;color:${SOFT};">${spend}</div>
+<div style="padding-top:2px;font-size:15px;line-height:19px;font-weight:700;color:${FOREST};white-space:nowrap;">${reward}</div>
+</td></tr></table>
+</div></div>`;
+
 function body(img) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" class="bg-white" style="background-color:#FFFFFF;">
 <tr><td align="center">
@@ -125,7 +142,8 @@ ${row(GOLD, 'pad bg-gold', 'padding:11px 20px;', `<a href="${amp(L.shop('strip')
 <!-- ── 1 · FAREWELL: the headline on deep green, melting into the 3D hero (the real cans on golden-hour pedestals) ── -->
 ${row(TOP, 'pad bg-top', 'padding:34px 30px 6px;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img class="hero-logo" src="${img('logo-white.png')}" width="85" height="90" alt="Milonga" style="display:block;margin:0 auto;width:85px;height:90px;border:0;"></a>
 <div style="padding-top:26px;">${eyebrow('Last day to buy', GOLD)}</div>
-${title(['Farewell to our', 'THC drinks.'], 'h-hero', 54, '#FFFFFF', 10)}`)}
+${title(['Farewell to our', 'THC drinks.'], 'h-hero', 54, '#FFFFFF', 10)}
+<div style="max-width:440px;margin:0 auto;"><div class="lead" style="padding-top:18px;font-size:16px;line-height:25px;font-weight:500;color:#DCE8DD;">${ent('To everyone who has cracked one open with us over the years: thank you. You turned a little can into something we’re truly proud of. This isn’t goodbye to Milonga. We have new things on the way, and we hope you’ll stay with us for')} ${nw('what’s next.')}</div></div>`)}
 <tr><td class="bg-top" align="center" bgcolor="${TOP}" style="background-color:${TOP};padding:0;line-height:0;font-size:0;"><a href="${amp(L.shop('hero_image'))}" target="_blank" style="display:block;"><img src="${img('hero.jpg')}" width="600" height="750" alt="Milonga Infused Citrus Mango and Peach Ginger cans on stone pedestals at golden hour" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
 
 <!-- ── 2 · 40% OFF, TODAY ONLY ── -->
@@ -149,7 +167,20 @@ ${PACKS.map((p) => packCard(p, img)).join('\n<!--[if mso]></td><td width="269" v
 ${row(CREAM, 'pad bg-cream', 'padding:8px 40px 54px;', `<div style="max-width:420px;margin:0 auto;font-size:13px;line-height:20px;font-weight:500;color:${SOFT};">${ent('Prefer one flavor? The')} <a href="${amp(L.regular('52759098229046', 'single_citrus_mango'))}" target="_blank" style="color:${FOREST};font-weight:700;">Citrus Mango</a> and <a href="${amp(L.regular('52759098261814', 'single_peach_ginger'))}" target="_blank" style="color:${FOREST};font-weight:700;">Peach Ginger</a> ${ent('24 and 48 packs are 40% off too.')}</div>
 <div style="padding-top:26px;">${button(L.shop('packs_button'), 'Shop all Infused', 300)}</div>`)}
 
-<!-- ── 4 · THANK YOU ── -->
+<!-- ── 4 · BUNDLE & SAVE: buy as much as you can ── -->
+${row(FOREST, 'pad bg-forest', 'padding:54px 40px 0;', `${eyebrow('Bundle & save', GOLD)}
+${title(['Going all in?', 'Save up to $100.'], 'h-sec', 40, '#FFFFFF')}
+<div style="max-width:440px;margin:0 auto;"><div class="lead" style="padding-top:14px;font-size:15px;line-height:23px;font-weight:500;color:#DCE8DD;">${ent('Build your own bundle and the savings climb with your cart. One box for the weekend, one for the holidays, one for the road. After tonight they’ll most likely be gone, so this is the time to')} ${nw('go big.')}</div></div>`)}
+<tr><td class="pad-cards bg-forest" align="center" bgcolor="${FOREST}" style="background-color:${FOREST};padding:28px 34px 4px;">
+<div style="font-size:0;line-height:0;text-align:center;">
+<!--[if mso]><table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="130" valign="top"><![endif]-->
+${TIERS.map(tier).join('\n<!--[if mso]></td><td width="130" valign="top"><![endif]-->\n')}
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+</td></tr>
+${row(FOREST, 'pad bg-forest', 'padding:22px 16px 56px;', button(L.bundle('bundle_button'), 'Build my bundle', 300, GOLD, FOREST, '#A8822F'))}
+
+<!-- ── 5 · THANK YOU ── -->
 ${row(GOLD, 'pad bg-gold', 'padding:52px 40px 56px;', `${eyebrow('From all of us')}
 ${title(['Thank you for', 'every toast.'], 'h-sec', 40)}
 <div style="max-width:440px;margin:0 auto;"><div class="lead" style="padding-top:14px;font-size:15px;line-height:23px;font-weight:500;color:${INK};">${ent('For every party, every picnic and every night you cracked one open with us. It’s been a joy. Our Mate Latte and Lion’s Mane cans are here to stay, but tonight is the last call for')} ${nw('the Infused ones.')}</div></div>

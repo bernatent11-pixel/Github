@@ -172,7 +172,7 @@ const stop = (d, img, last) => `<tr>
 <td class="day-time" width="84" valign="top" align="center" style="width:84px;padding:0 14px ${last ? 4 : 30}px 0;font-family:${FONT};">
 <div class="day-big" style="font-family:${SERIF};font-size:30px;line-height:32px;font-weight:700;font-style:italic;color:${FOREST};">${d.t}</div>
 <div style="font-size:11px;line-height:14px;font-weight:700;letter-spacing:2px;color:${SOFT};">${d.ap}</div>
-<a href="${amp(d.href)}" target="_blank" style="display:block;padding-top:12px;"><img class="day-img" src="${img(d.img)}" width="72" height="72" alt="${ent(d.alt)}" style="display:block;margin:0 auto;width:72px;height:72px;border:0;border-radius:${d.disc ? 36 : 14}px;"></a>
+<a href="${amp(d.href)}" target="_blank" style="display:block;padding-top:12px;"><img class="day-img" src="${img(d.img)}" width="72" height="72" alt="${ent(d.alt)}"${d.alt ? '' : ' role="presentation"'} style="display:block;margin:0 auto;width:72px;height:72px;border:0;border-radius:${d.disc ? 36 : 14}px;"></a>
 </td>
 <td valign="top" style="border-left:2px solid ${GOLD};padding:2px 0 ${last ? 4 : 30}px 18px;font-family:${FONT};text-align:left;">
 <div style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};">${ent(d.title)}</div>

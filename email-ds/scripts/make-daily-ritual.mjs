@@ -4,12 +4,13 @@
 // focus. The Mate Latte to start the day, the Lion's Mane cans for the rest of it, on the go. Interactive,
 // educational and lifestyle.
 //   0  forest strip: Mate Latte for mornings · Lion's Mane cans for on the go
-//   1  cream hero: logo, "From your first sip / to your last lap.", the two moments side by side (real photos,
-//      each linked, with a live time chip and product name under it), "Shop your day"
-//   2  forest, INTERACTIVE: "What does your day look like?" six tappable moments, each answering with its drink and
-//      linking to it (hover lift on desktop), "Not sure? Try both"
-//   3  cream, LIFESTYLE + EDUCATION: a timeline of one clean-energy day, 7:00 AM / 10:00 AM / 1:00 PM / 5:30 PM, the
-//      time with a photo or ingredient disc under it, the stop and a link beside it, "Build my day"
+//   1  hero on the scene's wall colour: logo, "From your first sip / to your last lap.", the paragraph, "Shop your day",
+//      then the ecosystem image (v2: the real pouch and three cans on a morning counter, lattes on one side, the
+//      gym bag on the other; see make-daily-ritual-assets.mjs)
+//   2  forest, INTERACTIVE: "What does your day look like?", the pouch-and-can graphic (v2), six tappable moments,
+//      each with its product cutout, answering with its drink and linking to it (hover lift on desktop), "Try both"
+//   3  cream, LIFESTYLE + EDUCATION: one clean-energy day, 7:00 AM / 10:00 AM / 1:00 PM / 5:30 PM (v2): a big lifestyle
+//      photo beside each stop, sides alternating, with brand-icon pills for what's in it, "Build my day"
 //   4  forest, EDUCATION: "Same clean energy, two ways", the two side by side (packshots, then caffeine, Lion's
 //      Mane, L-theanine, calories, sugar, format, flavors), what both share, a button under each
 //   5  gold, OFFER: the two Starter Kits (subscribe and save on the first box), a button each; the money-back line
@@ -39,7 +40,6 @@ const hosted = fs.existsSync(`${OUT}/hosted.json`) ? JSON.parse(fs.readFileSync(
 const SHARED = {
   'logo-green.png': [`${K}b6a03046-605a-4e87-b22f-a530be1633e3.png`, '../exports/klaviyo/welcome-e1/img/logo-green.png'],
   'mark-green.png': [`${K}0e781634-6907-42f6-b101-3c2c15371a99.png`, '../public/logo/mark-green.png'],
-  'disc-gold-yerba-mate.png': [`${K}3f6c2de8-85cb-4fe0-9a93-38b08cff2575.png`, '../exports/klaviyo/welcome-e1/img/disc-gold-yerba-mate.png'],
   'bags-30.png': [`${K}7b6e7cd1-ea70-4c06-80c6-dc8d8365da27.png`, '../exports/klaviyo/bf-2026/img/bags-30.png'],
   'cans-lm.png': [`${K}75cbdfff-bfb1-4106-a2c3-a65d9a4b90b3.png`, '../exports/klaviyo/bf-2026/img/cans-lm.png'],
 };
@@ -47,6 +47,7 @@ const SHARED = {
 export const SUBJECT = 'Your clean-energy day, sorted ☀️';
 export const PREHEADER = 'A Mate Latte to start your morning, a Lion’s Mane can for everything after.';
 
+const WALL = '#E4C7A5'; // the hero scene's wall (make-daily-ritual-assets.mjs)
 const LEAF = '#057441', FOREST = '#004D27', DEEP = '#00351B', GOLD = '#E3BC62', BEIGE = '#F0EFDF', CREAM = '#F7F4EA', PAPER = '#FBF8EF', INK = '#12331F', SOFT = '#3B5344';
 const FONT = "'Montserrat','Helvetica Neue',Helvetica,Arial,sans-serif";
 const SERIF = "'Times New Roman',Times,Georgia,serif";
@@ -66,23 +67,23 @@ const amp = (s) => s.replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;');
 const nw = (s) => `<span style="white-space:nowrap;">${s}</span>`;
 
 // ── content ──
-const MOMENTS = [ // the interactive section: tap the moment that sounds like you
-  { q: 'Slow start, big mug', a: 'Mate Latte', href: L.latte('tap_slow_start') },
-  { q: 'Out the door by 7', a: 'Lion’s Mane can', href: L.cans('tap_out_the_door') },
-  { q: 'Iced latte kind of day', a: 'Mate Latte', href: L.latte('tap_iced_latte') },
-  { q: '2 PM, deep work', a: 'Lion’s Mane can', href: L.cans('tap_deep_work') },
-  { q: 'Swapping my café latte', a: 'Mate Latte', href: L.latte('tap_cafe_swap') },
-  { q: 'Gym bag, last lap', a: 'Lion’s Mane can', href: L.cans('tap_training') },
+const MOMENTS = [ // the interactive section: tap the moment that sounds like you; each tile carries its product
+  { q: 'Slow start, big mug', a: 'Mate Latte', img: 'tap-mug.png', alt: 'A mug of Mate Latte', href: L.latte('tap_slow_start') },
+  { q: 'Out the door by\u00a07', a: 'Lion’s Mane', img: 'tap-can-cm.png', alt: 'A Citrus Mango Lion’s Mane can', href: L.cans('tap_out_the_door') },
+  { q: 'Iced latte kind of day', a: 'Mate Latte', img: 'tap-iced.png', alt: 'An iced Mate Latte in a jar', href: L.latte('tap_iced_latte') },
+  { q: '2\u00a0PM, deep work', a: 'Lion’s Mane', img: 'tap-can-am.png', alt: 'An Açaí Mint Lion’s Mane can', href: L.cans('tap_deep_work') },
+  { q: 'Swapping my café latte', a: 'Mate Latte', img: 'tap-pouch.png', alt: 'The Mate Latte pouch', href: L.latte('tap_cafe_swap') },
+  { q: 'Gym bag, last lap', a: 'Lion’s Mane', img: 'tap-can-pg.png', alt: 'A Peach Ginger Lion’s Mane can', href: L.cans('tap_training') },
 ];
-const DAY = [ // the timeline
-  { t: '7:00', ap: 'AM', img: 't-am.jpg', alt: 'A hand reaching for a Mate Latte pouch on a sunny kitchen counter', title: 'The morning ritual', drink: 'Mate Latte', href: L.latte('day_7am'),
-    text: 'Stir 2.5 tablespoons into 8oz of hot or cold milk or water. Creamy vanilla, ready in 30 seconds, 90 calories.' },
-  { t: '10:00', ap: 'AM', img: 'disc-gold-yerba-mate.png', disc: true, alt: '', title: 'Still steady', drink: null, href: L.latte('day_10am'),
-    text: '100mg of natural caffeine from real yerba mate: clean, steady energy without the jitters or the crash.' },
-  { t: '1:00', ap: 'PM', img: 't-pm.jpg', alt: 'A Citrus Mango Lion’s Mane can beside a laptop', title: 'Desk, errands, the commute', drink: 'Lion’s Mane can', href: L.cans('day_1pm'),
-    text: 'Skip the second coffee. A cold can with 1,000mg of Lion’s Mane and 220mg of L‑theanine, ready when you are.' },
-  { t: '5:30', ap: 'PM', img: 't-run.jpg', alt: 'A hand holding a Peach Ginger Lion’s Mane can on a running track', title: 'Training, or round two', drink: 'Lion’s Mane can', href: L.cans('day_530pm'),
-    text: 'Light enough for the gym bag: 45 calories or fewer, in Açaí Mint, Citrus Mango or Peach Ginger.' },
+const DAY = [ // the timeline: a big lifestyle photo, then the stop, alternating sides
+  { time: '7:00 AM', img: 'd-am.jpg', alt: 'A hand reaching for a Mate Latte pouch on a sunny kitchen counter', title: 'The morning ritual', drink: 'Mate Latte', href: L.latte('day_7am'),
+    text: 'Stir 2.5 tablespoons into 8oz of hot or cold milk or water. Creamy vanilla, ready in 30 seconds.', pills: [['hot', 'Hot or iced'], ['yerba-mate', '100mg natural caffeine']] },
+  { time: '10:00 AM', img: 'd-mid.jpg', alt: 'A Mate Latte and its pouch held up on a sunny balcony', title: 'Mid-morning', drink: 'Still steady', href: L.latte('day_10am'),
+    text: 'No spike and no slump. Real yerba mate keeps your energy steady, without the jitters or the crash.', pills: [['lions-mane', '500mg Lion’s Mane'], ['l-theanine', '200mg L‑theanine']] },
+  { time: '1:00 PM', img: 'd-pm.jpg', alt: 'A Citrus Mango Lion’s Mane can beside a laptop', title: 'Desk, errands, the commute', drink: 'Lion’s Mane can', href: L.cans('day_1pm'),
+    text: 'Skip the second coffee. Grab a cold can on your way out, ready when you are.', pills: [['lions-mane', '1,000mg Lion’s Mane'], ['l-theanine', '220mg L‑theanine']] },
+  { time: '5:30 PM', img: 'd-run.jpg', alt: 'A hand holding a Peach Ginger Lion’s Mane can on a running track', title: 'Training, or round two', drink: 'Lion’s Mane can', href: L.cans('day_530pm'),
+    text: 'Light enough for the gym bag: 45 calories or fewer, in Açaí Mint, Citrus Mango or Peach Ginger.', pills: [['iced', 'Ice-cold'], ['yerba-mate', '100mg natural caffeine']] },
 ];
 const SPEC = [ // [label, Mate Latte, Lion's Mane can]
   ['Natural caffeine', '100mg', '100mg'],
@@ -117,12 +118,10 @@ const STYLE = `<style>
     .lead { font-size:16px !important; line-height:24px !important; }
     .col2 { max-width:100% !important; }
     .col2-in { padding:0 0 14px !important; }
-    .duo-td { padding:0 5px !important; }
-    .duo-chip { font-size:10px !important; letter-spacing:1px !important; padding:5px 9px !important; }
-    .duo-name { font-size:20px !important; line-height:24px !important; }
-    .day-time { width:62px !important; padding-right:10px !important; }
-    .day-big { font-size:24px !important; line-height:26px !important; }
-    .day-img { width:56px !important; height:56px !important; }
+    .tap-img { width:60px !important; height:60px !important; }
+    .z-col { max-width:100% !important; }
+    .z-in { padding:0 4px 16px !important; }
+    .z-time { font-size:30px !important; line-height:32px !important; }
     .spec-t { font-size:13px !important; line-height:18px !important; }
     .spec-l { font-size:10px !important; letter-spacing:1px !important; }
     .btn { padding:17px 28px !important; font-size:14px !important; letter-spacing:1.6px !important; }
@@ -131,6 +130,7 @@ const STYLE = `<style>
     .bg-white { background-color:#FFFFFF !important; }
     .bg-forest { background-color:${FOREST} !important; }
     .bg-cream { background-color:${CREAM} !important; }
+    .bg-wall { background-color:${WALL} !important; }
     .bg-gold { background-color:${GOLD} !important; }
   }
 </style>`;
@@ -153,34 +153,39 @@ ${cells.map((c) => `<div class="col2" style="display:inline-block;vertical-align
 <!--[if mso]></td></tr></table><![endif]-->
 </div>`;
 
-// ── 1 · the two moments, side by side at every width ──
-const duo = (img, src, alt, href, time, name, sub) => `<td class="duo-td" width="50%" valign="top" align="center" style="width:50%;padding:0 8px;font-family:${FONT};">
-<a href="${amp(href)}" target="_blank" style="display:block;"><img src="${img(src)}" width="262" height="349" alt="${ent(alt)}" style="display:block;width:100%;max-width:262px;height:auto;border:0;border-radius:18px;"></a>
-<div style="padding-top:14px;">${chip(time, FOREST, GOLD, 'duo-chip')}</div>
-<div class="duo-name" style="padding-top:10px;font-family:${SERIF};font-size:24px;line-height:28px;font-weight:700;font-style:italic;color:${FOREST};">${ent(name)}</div>
-<div style="padding-top:2px;font-size:13px;line-height:18px;font-weight:500;color:${SOFT};">${ent(sub)}</div>
-</td>`;
-
-// ── 2 · a tappable moment ──
-const tap = (m) => `<a href="${amp(m.href)}" target="_blank" class="tap" style="display:block;background-color:${PAPER};border-radius:18px;padding:18px 18px 16px;text-decoration:none;text-align:left;box-shadow:0 6px 0 ${DEEP};">
-<span style="display:block;font-family:${FONT};font-size:16px;line-height:22px;font-weight:700;color:${FOREST};">${ent(m.q)}</span>
-<span style="display:block;padding-top:6px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:${LEAF};">${ent(m.a)} &rarr;</span>
+// ── 2 · a tappable moment: its product cutout, the moment, the answer ──
+const tap = (m, img) => `<a href="${amp(m.href)}" target="_blank" class="tap" style="display:block;background-color:${PAPER};border-radius:18px;padding:10px 14px 10px 10px;text-decoration:none;text-align:left;box-shadow:0 6px 0 ${DEEP};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="72" valign="middle" style="width:72px;"><img class="tap-img" src="${img(m.img)}" width="72" height="72" alt="${ent(m.alt)}" style="display:block;width:72px;height:72px;border:0;"></td>
+<td valign="middle" style="padding-left:12px;font-family:${FONT};text-align:left;">
+<div style="font-size:16px;line-height:21px;font-weight:700;color:${FOREST};">${ent(m.q)}</div>
+<div style="padding-top:5px;font-size:11px;line-height:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${LEAF};">${ent(m.a)}&nbsp;&rarr;</div>
+</td></tr></table>
 </a>`;
 
-// ── 3 · one stop on the timeline ──
-const stop = (d, img, last) => `<tr>
-<td class="day-time" width="84" valign="top" align="center" style="width:84px;padding:0 14px ${last ? 4 : 30}px 0;font-family:${FONT};">
-<div class="day-big" style="font-family:${SERIF};font-size:30px;line-height:32px;font-weight:700;font-style:italic;color:${FOREST};">${d.t}</div>
-<div style="font-size:11px;line-height:14px;font-weight:700;letter-spacing:2px;color:${SOFT};">${d.ap}</div>
-<a href="${amp(d.href)}" target="_blank" style="display:block;padding-top:12px;"><img class="day-img" src="${img(d.img)}" width="72" height="72" alt="${ent(d.alt)}"${d.alt ? '' : ' role="presentation"'} style="display:block;margin:0 auto;width:72px;height:72px;border:0;border-radius:${d.disc ? 36 : 14}px;"></a>
-</td>
-<td valign="top" style="border-left:2px solid ${GOLD};padding:2px 0 ${last ? 4 : 30}px 18px;font-family:${FONT};text-align:left;">
-<div style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FOREST};">${ent(d.title)}</div>
-${d.drink ? `<div style="padding-top:4px;font-family:${SERIF};font-size:22px;line-height:26px;font-weight:700;font-style:italic;color:${FOREST};">${ent(d.drink)}</div>` : ''}
-<div style="padding-top:6px;font-size:15px;line-height:22px;font-weight:500;color:${INK};">${ent(d.text)}</div>
-<div style="padding-top:8px;font-size:13px;line-height:18px;font-weight:700;"><a href="${amp(d.href)}" target="_blank" style="color:${LEAF};text-decoration:underline;">${d.drink ? `Shop the ${ent(d.drink)}` : 'Shop the Mate Latte'}&nbsp;&rarr;</a></div>
-</td>
-</tr>`;
+// ── 3 · one stop on the day: a big photo and the stop beside it, sides alternating on desktop, photo first on phones ──
+const pill = ([k, t], img) => `<div style="display:inline-block;margin:10px 8px 0 0;border:1.5px solid ${FOREST};border-radius:999px;padding:5px 13px 5px 7px;white-space:nowrap;"><img src="${img(`ico-${k}.png`)}" width="22" height="22" alt="" role="presentation" style="display:inline-block;vertical-align:middle;width:22px;height:22px;border:0;"><span style="display:inline-block;vertical-align:middle;padding-left:6px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;color:${FOREST};">${ent(t)}</span></div>`;
+const stop = (d, i, img) => {
+  const flip = i % 2 === 1;
+  const photo = `<div class="z-col" dir="ltr" style="display:inline-block;vertical-align:middle;width:100%;max-width:260px;"><div class="z-in" style="padding:0 10px 16px;">
+<a href="${amp(d.href)}" target="_blank" style="display:block;"><img src="${img(d.img)}" width="240" height="300" alt="${ent(d.alt)}" style="display:block;margin:0 auto;width:100%;max-width:240px;height:auto;border:0;border-radius:22px;"></a>
+</div></div>`;
+  const text = `<div class="z-col" dir="ltr" style="display:inline-block;vertical-align:middle;width:100%;max-width:280px;"><div class="z-in" style="padding:0 10px 16px;font-family:${FONT};text-align:left;">
+<div class="z-time" style="font-family:${SERIF};font-size:36px;line-height:38px;font-weight:700;font-style:italic;color:${FOREST};">${d.time}</div>
+<div style="padding-top:10px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${LEAF};">${ent(d.title)}</div>
+<div style="padding-top:4px;font-family:${SERIF};font-size:24px;line-height:28px;font-weight:400;color:${FOREST};">${ent(d.drink)}</div>
+<div style="padding-top:8px;font-size:15px;line-height:22px;font-weight:500;color:${INK};">${ent(d.text)}</div>
+<div style="font-size:0;line-height:0;">${d.pills.map((x) => pill(x, img)).join('')}</div>
+<div style="padding-top:14px;font-size:13px;line-height:18px;font-weight:700;"><a href="${amp(d.href)}" target="_blank" style="color:${FOREST};text-decoration:underline;">${d.href.includes('lions-mane') ? 'Shop the cans' : 'Shop the Mate Latte'}&nbsp;&rarr;</a></div>
+</div></div>`;
+  return `<tr><td dir="${flip ? 'rtl' : 'ltr'}" align="center" style="padding:0 0 ${i === DAY.length - 1 ? 0 : 30}px;font-size:0;line-height:0;text-align:center;">
+<!--[if mso]><table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" align="center" dir="${flip ? 'rtl' : 'ltr'}"><tr><td width="260" valign="middle" dir="ltr"><![endif]-->
+${photo}
+<!--[if mso]></td><td width="280" valign="middle" dir="ltr"><![endif]-->
+${text}
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>`;
+};
 
 // ── 4 · the spec rows ──
 const specRow = ([l, a, b], i) => `<tr>
@@ -215,27 +220,24 @@ function body(img) {
 <!-- ── 0 · STRIP ── -->
 ${row(FOREST, 'pad bg-forest', 'padding:11px 20px;', `<a href="${amp(L.all('strip'))}" target="_blank" style="font-size:12px;line-height:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${GOLD};text-decoration:none;">${nw('Mornings: Mate Latte')} &middot; ${nw('On the go: Lion’s Mane &rarr;')}</a>`)}
 
-<!-- ── 1 · HERO: the two moments ── -->
-${row(CREAM, 'pad bg-cream', 'padding:36px 30px 0;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img src="${img('logo-green.png')}" width="68" height="72" alt="Milonga" style="display:block;margin:0 auto;width:68px;height:72px;border:0;"></a>
+<!-- ── 1 · HERO: the ecosystem. The headline on the scene's own wall colour, the scene below (the real pouch and
+     cans on a morning counter: the lattes on one side, the gym bag on the other) ── -->
+${row(WALL, 'pad bg-wall', 'padding:36px 30px 6px;', `<a href="${amp(L.home)}" target="_blank" style="display:block;"><img src="${img('logo-green.png')}" width="68" height="72" alt="Milonga" style="display:block;margin:0 auto;width:68px;height:72px;border:0;"></a>
 <div style="padding-top:24px;">${eyebrow('Your clean-energy day')}</div>
 ${title(['From your first sip', 'to your last lap.'], 'h-hero', 48, FOREST, 10)}
-${lead(ent('Two clean swaps for coffee and energy drinks, both made with real yerba mate. A creamy Mate Latte to start your morning, and a cold Lion’s Mane can for everything that comes after. Clean energy and focus,') + ' ' + nw('all day long.'))}`)}
-<tr><td class="pad-cards bg-cream" align="center" bgcolor="${CREAM}" style="background-color:${CREAM};padding:30px 30px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>
-${duo(img, 'hero-am.jpg', 'Two vanilla Mate Lattes and the pouch on a sunlit kitchen counter', L.latte('hero_am'), 'Morning', 'Mate Latte', 'Your daily ritual, hot or iced')}
-${duo(img, 'hero-pm.jpg', 'A hand lifting a Citrus Mango Lion’s Mane can', L.cans('hero_pm'), 'On the go', 'Lion’s Mane cans', 'Cold, ready to drink')}
-</tr></table>
-</td></tr>
-${row(CREAM, 'pad bg-cream', 'padding:30px 16px 54px;', button(L.all('hero_button'), 'Shop your day', 280))}
+${lead(ent('Two clean swaps for coffee and energy drinks, both made with real yerba mate. A creamy Mate Latte to start your morning, and a cold Lion’s Mane can for everything that comes after. Clean energy and focus,') + ' ' + nw('all day long.'))}
+<div style="padding-top:26px;">${button(L.all('hero_button'), 'Shop your day', 280)}</div>`)}
+<tr><td class="bg-wall" align="center" bgcolor="${WALL}" style="background-color:${WALL};padding:0;line-height:0;font-size:0;"><a href="${amp(L.all('hero_image'))}" target="_blank" style="display:block;"><img src="${img('hero.jpg')}" width="600" height="465" alt="A Mate Latte pouch and three Lion’s Mane cans on a sunny stone counter, between an iced latte and a hot latte on one side and running shoes, a gym towel and sunglasses on the other" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
 
 <!-- ── 2 · INTERACTIVE: tap your moment ── -->
 ${row(FOREST, 'pad bg-forest', 'padding:54px 40px 0;', `${eyebrow('Tap your moment', GOLD)}
 ${title(['What does your', 'day look like?'], 'h-sec', 40, '#FFFFFF')}
 ${lead(ent('Tap the one that sounds like you, and we’ll show you your drink.'), '#DCE8DD', 14, 420)}`)}
-<tr><td class="pad-cards bg-forest" align="center" bgcolor="${FOREST}" style="background-color:${FOREST};padding:30px 31px 4px;">
-${twoUp(MOMENTS.slice(0, 2).map(tap))}
-${twoUp(MOMENTS.slice(2, 4).map(tap))}
-${twoUp(MOMENTS.slice(4, 6).map(tap))}
+<tr><td class="bg-forest" align="center" bgcolor="${FOREST}" style="background-color:${FOREST};padding:18px 0 0;line-height:0;font-size:0;"><a href="${amp(L.all('tap_graphic'))}" target="_blank" style="display:block;"><img src="${img('s2-head.jpg')}" width="600" height="280" alt="The Mate Latte pouch and a Citrus Mango Lion’s Mane can on a gold circle" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>
+<tr><td class="pad-cards bg-forest" align="center" bgcolor="${FOREST}" style="background-color:${FOREST};padding:22px 31px 4px;">
+${twoUp(MOMENTS.slice(0, 2).map((m) => tap(m, img)))}
+${twoUp(MOMENTS.slice(2, 4).map((m) => tap(m, img)))}
+${twoUp(MOMENTS.slice(4, 6).map((m) => tap(m, img)))}
 </td></tr>
 ${row(FOREST, 'pad bg-forest', 'padding:18px 16px 54px;', `<div style="font-size:14px;line-height:20px;font-weight:500;color:#DCE8DD;">${ent('Some days are both. Most are.')}</div>
 <div style="padding-top:18px;">${button(L.all('tap_both'), 'Try both', 240, GOLD, FOREST, '#A8822F')}</div>`)}
@@ -244,9 +246,9 @@ ${row(FOREST, 'pad bg-forest', 'padding:18px 16px 54px;', `<div style="font-size
 ${row(CREAM, 'pad bg-cream', 'padding:54px 40px 0;', `${eyebrow('A day of clean energy')}
 ${title(['One morning cup,', 'one can to go.'], 'h-sec', 40)}
 ${lead(ent('Here’s how it fits into a real day. No 2 PM crash, no jittery third coffee.'), INK, 14, 420)}`)}
-<tr><td class="pad-cards bg-cream" align="center" bgcolor="${CREAM}" style="background-color:${CREAM};padding:34px 20px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;margin:0 auto;">
-${DAY.map((d, i) => stop(d, img, i === DAY.length - 1)).join('\n')}
+<tr><td class="pad-cards bg-cream" align="center" bgcolor="${CREAM}" style="background-color:${CREAM};padding:38px 20px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;margin:0 auto;">
+${DAY.map((d, i) => stop(d, i, img)).join('\n')}
 </table>
 </td></tr>
 ${row(CREAM, 'pad bg-cream', 'padding:34px 16px 54px;', button(L.all('day_button'), 'Build my day', 280))}

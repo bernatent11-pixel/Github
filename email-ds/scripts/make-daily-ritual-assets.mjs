@@ -121,7 +121,7 @@ await crop('can-citrus-mango-desk.jpg', [0.15, 0.12, 0.85], 'd-pm.jpg');
 await crop('can-peach-ginger-track-circle.jpg', [0.1, 0, 0.72], 'd-run.jpg');
 
 // ── icons ──
-for (const k of ['hot', 'iced', 'yerba-mate', 'lions-mane', 'l-theanine', 'gluten-dairy-free']) {
+for (const k of ['hot', 'iced', 'yerba-mate', 'lions-mane', 'l-theanine']) {
   await sharp(`public/brand/icons/${k}-forest.png`).trim({ threshold: 2 }).resize(64, 64, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(`${OUT}/ico-${k}.png`);
 }
 console.log('icons');
